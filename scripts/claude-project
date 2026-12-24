@@ -1,0 +1,57 @@
+#!/bin/sh
+# Invoke from the project directory. The launcher itself can live elsewhere.
+set -eu
+
+fail() {
+    printf 'claude-project: %s\n' "$1" >&2
+    exit 2
+}
+
+simple_import() {
+    # Compare bytes so NULs and extra trailing newlines cannot disappear.
+    for prefix in '' '\0357\0273\0277'; do
+        for ending in '' '\n' '\r\n'; do
+            if printf '%b@AGENTS.md%b' "$prefix" "$ending" | cmp -s - "$1"; then
+                return 0
+            fi
+        done
+    done
+    return 1
+}
+
+for arg do
+    [ "$arg" != -- ] || break
+    case ${arg%%=*} in
+        --bare|--system-prompt|--system-prompt-file|\
+        --append-system-prompt|--append-system-prompt-file)
+            fail "incompatible option: ${arg%%=*}" ;;
+    esac
+done
+
+# Preserve any trailing newlines in directory names inside command substitutions.
+root=$(git rev-parse --show-toplevel && printf .) || fail 'expected a Git working tree'
+root=$(cd -P "${root%??}" && pwd -P && printf .) || fail 'cannot resolve Git root'
+root=${root%??}
+cwd=$(pwd -P && printf .) || fail 'cannot resolve current directory'
+cwd=${cwd%??}
+for name in AGENTS.md CLAUDE.md; do
+    file=$root/$name
+    [ ! -L "$file" ] && [ -f "$file" ] && [ -r "$file" ] ||
+        fail "expected a readable regular file without symlinks: $file"
+done
+simple_import "$root/CLAUDE.md" || fail 'expected only @AGENTS.md in root CLAUDE.md'
+
+if [ "$cwd" = "$root" ]; then
+    exec claude "$@"
+fi
+
+dir=$cwd
+while [ "$dir" != "$root" ]; do
+    [ "$dir" != / ] || fail 'current directory is outside the Git root'
+    if [ -e "$dir/CLAUDE.md" ] || [ -L "$dir/CLAUDE.md" ]; then
+        fail "conflicting nested CLAUDE.md: $dir/CLAUDE.md"
+    fi
+    dir=${dir%/*}
+    dir=${dir:-/}
+done
+exec claude --append-system-prompt-file "$root/AGENTS.md" "$@"

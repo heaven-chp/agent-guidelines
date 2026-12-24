@@ -1,0 +1,14 @@
+profile = "go-library"
+schema_version = 1
+guidelines_version = "0.1.0"
+languages = ["go"]
+frameworks = []
+agents = ["codex", "claude"]
+working_directory = ".working"
+project_instructions = ["docs/README.md"]
+
+[project]
+type = "library"
+
+[validation]
+agents_max_lines = 80

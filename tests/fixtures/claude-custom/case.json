@@ -1,0 +1,114 @@
+{
+  "base": "self/input",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "import",
+      "input": {
+        "CLAUDE.md": "@AGENTS.md\r\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "preserve": "CLAUDE.md"
+      }
+    },
+    {
+      "id": "extra",
+      "input": {
+        "CLAUDE.md": "@AGENTS.md\nmanual\n"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "custom_import",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "custom",
+      "input": {
+        "CLAUDE.md": "manual"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "custom_import",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "absent",
+      "input": {
+        "omit_target": "CLAUDE.md"
+      },
+      "expected": {
+        "exit_code": 0,
+        "create": "@AGENTS.md\n"
+      }
+    },
+    {
+      "id": "codex",
+      "input": {
+        "omit_target": "CLAUDE.md",
+        "set": {
+          "agents": [
+            "codex"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 0,
+        "absent": "CLAUDE.md"
+      }
+    },
+    {
+      "id": "owned-again",
+      "input": {
+        "base": "empty-project/expected"
+      },
+      "expected": {
+        "exit_code": 0,
+        "changes": [],
+        "retain_owner": "CLAUDE.md"
+      }
+    },
+    {
+      "id": "owned-deselected",
+      "input": {
+        "base": "empty-project/expected",
+        "set": {
+          "agents": [
+            "codex"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 0,
+        "action": "remove-pending",
+        "retain_owner": "CLAUDE.md",
+        "check_exit": 1
+      }
+    },
+    {
+      "id": "retired-absent",
+      "input": {
+        "base": "empty-project/expected",
+        "set": {
+          "agents": [
+            "codex"
+          ]
+        },
+        "omit_target": "CLAUDE.md"
+      },
+      "expected": {
+        "exit_code": 0,
+        "changes": [
+          ".agent-guidelines/lock.json"
+        ],
+        "drop_owner": "CLAUDE.md"
+      }
+    }
+  ]
+}

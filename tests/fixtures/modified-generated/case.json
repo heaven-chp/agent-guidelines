@@ -1,0 +1,60 @@
+{
+  "base": "self/expected",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "block",
+      "input": {
+        "replace": [
+          "공통 작업 규칙",
+          "edited"
+        ]
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "modified",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "detail",
+      "input": {
+        ".agent-guidelines/rules/APR-001.md": "edited"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "modified",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "collision",
+      "input": {
+        "base": "self/input",
+        ".agent-guidelines/rules/APR-001.md": "manual"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "collision",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "manual",
+      "input": {
+        "append": "manual\n"
+      },
+      "expected": {
+        "exit_code": 0,
+        "changes": [],
+        "preserve": "all"
+      }
+    }
+  ]
+}

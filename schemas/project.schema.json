@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-guidelines project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "guidelines_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "const": "go"
+      },
+      "minItems": 0
+    },
+    "frameworks": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "codex",
+          "claude"
+        ]
+      },
+      "minItems": 1
+    },
+    "working_directory": {
+      "const": ".working"
+    },
+    "project_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.git|\\.working|\\.agent-guidelines)(?:/|$))[^/\\\\\\s#?]+(?:/[^/\\\\\\s#?]+)*\\.md$"
+      },
+      "minItems": 0
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "type": {
+          "enum": [
+            "guidelines",
+            "library"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agents_max_lines": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "schema_version",
+    "guidelines_version",
+    "languages",
+    "frameworks",
+    "agents",
+    "working_directory",
+    "project_instructions",
+    "project"
+  ],
+  "if": {
+    "properties": {
+      "project": {
+        "properties": {
+          "type": {
+            "const": "library"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "languages": {
+        "minItems": 1
+      },
+      "validation": {
+        "properties": {
+          "agents_max_lines": {
+            "maximum": 80
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "languages": {
+        "maxItems": 0
+      }
+    }
+  }
+}

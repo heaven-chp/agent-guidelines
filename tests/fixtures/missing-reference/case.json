@@ -1,0 +1,68 @@
+{
+  "base": "go-library/input",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "rule",
+      "input": {
+        "omit": "languages/go/testing.md"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_SOURCE",
+        "reason": "missing_source",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "template",
+      "input": {
+        "omit": "templates/workflows/release.md"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_SOURCE",
+        "reason": "missing_source",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "link",
+      "input": {
+        "append_to_rule": {
+          "FLW-001": "[missing](absent.md)"
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_SOURCE",
+        "reason": "missing_reference",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "manual",
+      "input": {
+        "omit_target": "docs/README.md"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_instruction",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "both-directions",
+      "input": {},
+      "expected": {
+        "exit_code": 0,
+        "same_as": "go-library/expected"
+      }
+    }
+  ]
+}

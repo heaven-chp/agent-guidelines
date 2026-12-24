@@ -1,0 +1,11 @@
+profile = "self"
+schema_version = 1
+guidelines_version = "0.1.0"
+languages = []
+frameworks = []
+agents = ["codex", "claude"]
+working_directory = ".working"
+project_instructions = []
+
+[project]
+type = "guidelines"

@@ -1,0 +1,380 @@
+{
+  "base": "go-library/input",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "missing-schema_version",
+      "input": {
+        "unset": "schema_version"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "schema_version"
+      }
+    },
+    {
+      "id": "missing-guidelines_version",
+      "input": {
+        "unset": "guidelines_version"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "guidelines_version"
+      }
+    },
+    {
+      "id": "missing-project",
+      "input": {
+        "unset": "project"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project"
+      }
+    },
+    {
+      "id": "missing-project.name",
+      "input": {
+        "unset": "project.name"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project.name"
+      }
+    },
+    {
+      "id": "missing-project.type",
+      "input": {
+        "unset": "project.type"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project.type"
+      }
+    },
+    {
+      "id": "missing-languages",
+      "input": {
+        "unset": "languages"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "languages"
+      }
+    },
+    {
+      "id": "missing-frameworks",
+      "input": {
+        "unset": "frameworks"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "frameworks"
+      }
+    },
+    {
+      "id": "missing-agents",
+      "input": {
+        "unset": "agents"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "agents"
+      }
+    },
+    {
+      "id": "missing-working_directory",
+      "input": {
+        "unset": "working_directory"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "working_directory"
+      }
+    },
+    {
+      "id": "missing-project_instructions",
+      "input": {
+        "unset": "project_instructions"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "missing_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project_instructions"
+      }
+    },
+    {
+      "id": "bool",
+      "input": {
+        "set": {
+          "validation.agents_max_lines": true
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_type",
+        "writes": 0,
+        "preserve": "all",
+        "field": "validation.agents_max_lines"
+      }
+    },
+    {
+      "id": "float",
+      "input": {
+        "set": {
+          "schema_version": 1.0
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_type",
+        "writes": 0,
+        "preserve": "all",
+        "field": "schema_version"
+      }
+    },
+    {
+      "id": "string",
+      "input": {
+        "set": {
+          "schema_version": "1"
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_type",
+        "writes": 0,
+        "preserve": "all",
+        "field": "schema_version"
+      }
+    },
+    {
+      "id": "extra",
+      "input": {
+        "set": {
+          "auto_push": true
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "unknown_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "auto_push"
+      }
+    },
+    {
+      "id": "nested",
+      "input": {
+        "set": {
+          "project.extra": 1
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "unknown_field",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project.extra"
+      }
+    },
+    {
+      "id": "schema",
+      "input": {
+        "set": {
+          "schema_version": 2
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "unsupported_schema",
+        "writes": 0,
+        "preserve": "all",
+        "field": "schema_version"
+      }
+    },
+    {
+      "id": "version",
+      "input": {
+        "set": {
+          "guidelines_version": "latest"
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_version",
+        "writes": 0,
+        "preserve": "all",
+        "field": "guidelines_version"
+      }
+    },
+    {
+      "id": "escape",
+      "input": {
+        "set": {
+          "project_instructions": [
+            "../a.md"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_path",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project_instructions"
+      }
+    },
+    {
+      "id": "absolute",
+      "input": {
+        "set": {
+          "project_instructions": [
+            "/a.md"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_path",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project_instructions"
+      }
+    },
+    {
+      "id": "empty",
+      "input": {
+        "set": {
+          "agents": []
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "unknown_value",
+        "writes": 0,
+        "preserve": "all",
+        "field": "agents"
+      }
+    },
+    {
+      "id": "unsupported",
+      "input": {
+        "set": {
+          "languages": [
+            "Go"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "unknown_value",
+        "writes": 0,
+        "preserve": "all",
+        "field": "languages"
+      }
+    },
+    {
+      "id": "limit",
+      "input": {
+        "set": {
+          "validation.agents_max_lines": 81
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_limit",
+        "writes": 0,
+        "preserve": "all",
+        "field": "validation.agents_max_lines"
+      }
+    },
+    {
+      "id": "alias",
+      "input": {
+        "symlink": {
+          "docs/README.md": "../../outside.md"
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "invalid_path",
+        "writes": 0,
+        "preserve": "all",
+        "field": "project_instructions"
+      }
+    },
+    {
+      "id": "duplicates",
+      "input": {
+        "set": {
+          "agents": [
+            "claude",
+            "codex",
+            "codex"
+          ],
+          "languages": [
+            "go",
+            "go"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 0,
+        "same_as": "go-library/expected"
+      }
+    }
+  ]
+}

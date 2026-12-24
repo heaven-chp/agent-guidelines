@@ -1,0 +1,310 @@
+{
+  "config_digest": "383ed7fd275b2b882032121c3a5e4696b259268edc2aa60d99ee5f7e8222a15d",
+  "outputs": [
+    {
+      "digest": "ee587c532204acd1438da47415f2b87ad63ab3fbfef7d6d3e368f836e82407b5",
+      "path": ".agent-guidelines/rules/AGT-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "dad07c8aeb06f6ab73ae727968007b183a861dd0f3415e553ae271de9b069c5d",
+      "path": ".agent-guidelines/rules/AGT-002.md",
+      "scope": "file"
+    },
+    {
+      "digest": "935323ee94c12c4033956d1e68a9932eec9d16229bbb5a9abb53cf17485664cb",
+      "path": ".agent-guidelines/rules/AGT-003.md",
+      "scope": "file"
+    },
+    {
+      "digest": "01a8f1db8d0d7c96ac735f2958ed729bb68510c9f5dc67f3e10449fa72cf4a27",
+      "path": ".agent-guidelines/rules/AGT-004.md",
+      "scope": "file"
+    },
+    {
+      "digest": "c0d652b0a03e8f2e6e7e91590667b8a1febdfd2a259767738903f56f23fa352d",
+      "path": ".agent-guidelines/rules/AGT-005.md",
+      "scope": "file"
+    },
+    {
+      "digest": "c8b64425c2a8742b51e8f08e9930388771dddbd18439ddb2ef5ebac481c1e191",
+      "path": ".agent-guidelines/rules/AGT-006.md",
+      "scope": "file"
+    },
+    {
+      "digest": "8c27c123ebef66b37f6fcc94516664015a035e503977a0f06d05db36949e1d61",
+      "path": ".agent-guidelines/rules/AGT-007.md",
+      "scope": "file"
+    },
+    {
+      "digest": "e687bd3706a3f24f36f6286927b7cc08cf67ff9cba5e71c59352997e66af67f2",
+      "path": ".agent-guidelines/rules/APR-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "59ff0875b906850c4293a1ea8499fa9f87dda47f52376ceaf52e840d7531dece",
+      "path": ".agent-guidelines/rules/DOC-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "f7be7aaf8ec53adbadf7fdd01a7f78e8a72d6a82b732efcce3aebd28f6528af1",
+      "path": ".agent-guidelines/rules/EXC-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "2da2b439ab8a4cea8ba43d61a3a208da582c5bc2290ca8441103ab372dcb4612",
+      "path": ".agent-guidelines/rules/FLW-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "10c5077e3c6510ee8c94f5e1fdb07f27c9dc91a6b77a8e57f8c23660364915e4",
+      "path": ".agent-guidelines/rules/FLW-002.md",
+      "scope": "file"
+    },
+    {
+      "digest": "4393152377c2bb6830ce2d0e2e054946521860b5fcb515e29ef8aa13eb1dc91a",
+      "path": ".agent-guidelines/rules/FLW-003.md",
+      "scope": "file"
+    },
+    {
+      "digest": "2541f2f2c07b0fb086ddaafaf36c59acc2ebf1b2029f5a978d6e2bab7af0e95b",
+      "path": ".agent-guidelines/rules/FLW-004.md",
+      "scope": "file"
+    },
+    {
+      "digest": "8734a2aad9585969e9764647ccaf83dc20bdd85730e4dfe1d4821206f50000c4",
+      "path": ".agent-guidelines/rules/FLW-005.md",
+      "scope": "file"
+    },
+    {
+      "digest": "26c8efe90e32153a0d9e8e949696bfe5b9c750c9ea273414234d5dbfe94b8f9f",
+      "path": ".agent-guidelines/rules/FLW-006.md",
+      "scope": "file"
+    },
+    {
+      "digest": "b7dd57e703ddd9c24fe1c216c93d914ecb4b9fb3cd9e98a58edfe644ae870381",
+      "path": ".agent-guidelines/rules/FLW-007.md",
+      "scope": "file"
+    },
+    {
+      "digest": "681954b351a70399b58eb2828be0beb0f7fb76bba2bd6804bde161157addf9e4",
+      "path": ".agent-guidelines/rules/FLW-008.md",
+      "scope": "file"
+    },
+    {
+      "digest": "fd60988fbc87baaea50093fa7b79f6632719efbe3303f9298c8a954db10672f2",
+      "path": ".agent-guidelines/rules/FLW-009.md",
+      "scope": "file"
+    },
+    {
+      "digest": "deb58efdee45c564ae47d9f23b6420300bdd42d5dc76f6b63f1b535de5da994c",
+      "path": ".agent-guidelines/rules/FLW-010.md",
+      "scope": "file"
+    },
+    {
+      "digest": "dd0cd4efc4662578293f8c6c6eb1ffbea2092c7d2dbc8e9710265e21844c4c52",
+      "path": ".agent-guidelines/rules/GEN-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "3966e095ec33188ad230819675a65b35dc39e98bbccbd0a30e609b499afddd90",
+      "path": ".agent-guidelines/rules/GOV-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "caa4da575cf9d845fea49cbcd617ce9c9a363e4a3ffb602b09125943edca3e7b",
+      "path": ".agent-guidelines/rules/LIB-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "db3382e56ed82154b1a1ed1eb700bd85f0f6c18ff93a9dc6c8b91a14ea258a6f",
+      "path": ".agent-guidelines/rules/TST-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "52f117cbdfd19775c90cf8f8e3e714e5aeab7ecfd68f307b6ec4a9e09ddd2d3c",
+      "path": ".agent-guidelines/rules/VER-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "b457dcf0038d40a2bcd81024e0ab635956ff18fca16f08cbb5832c00b72ec1e8",
+      "path": ".agent-guidelines/templates/agents/assignment.md",
+      "scope": "file"
+    },
+    {
+      "digest": "3b56a948efcdad7c9e34cce6a528d61642d5bfeb0b77d6b97460bb3032514c9a",
+      "path": ".agent-guidelines/templates/agents/handoff.md",
+      "scope": "file"
+    },
+    {
+      "digest": "cc4d23595a18df1e61dedf83da100fe205edeb5865f0661a84eaf08406550363",
+      "path": ".agent-guidelines/templates/agents/result.md",
+      "scope": "file"
+    },
+    {
+      "digest": "e107b8eef24da21c1da3aad45545a49b8484887a45dfca43c344314c78415671",
+      "path": ".agent-guidelines/templates/workflows/commit.md",
+      "scope": "file"
+    },
+    {
+      "digest": "2dcc2e5b557f915ab17a1d745281680f254a3f78b6e833509aaab55f28a558f2",
+      "path": ".agent-guidelines/templates/workflows/issue.md",
+      "scope": "file"
+    },
+    {
+      "digest": "31cd20097423d17c2251f8bd28127c36fea875c83d6a8bf6110260d04c9d1532",
+      "path": ".agent-guidelines/templates/workflows/pull-request.md",
+      "scope": "file"
+    },
+    {
+      "digest": "85c8b7ffe00bfe6f54f48187a628a12d51ba80520bdcec053ca0b23043e1acb4",
+      "path": ".agent-guidelines/templates/workflows/recovery.md",
+      "scope": "file"
+    },
+    {
+      "digest": "489c49065a96b291cc2b242584d50b0d4614a8dda0ffb01bc598300336d267da",
+      "path": ".agent-guidelines/templates/workflows/release.md",
+      "scope": "file"
+    },
+    {
+      "digest": "36cd5c1b1a8f95b93c3c9e5d7604e2b033c666d728934c8efcc0bac947c5e470",
+      "path": "AGENTS.md",
+      "scope": "block"
+    }
+  ],
+  "rules": [
+    {
+      "digest": "f12cfed7014db51bf522e736f8af833571ceb95fb2497ff5181688da9736c496",
+      "id": "APR-001",
+      "source": "governance/approval-policy.md"
+    },
+    {
+      "digest": "b2e867810e4b30e29094de0a8a03d86dae483b1a74e51e732164fabcc6a27c43",
+      "id": "GEN-001",
+      "source": "rules/general.md"
+    },
+    {
+      "digest": "6a87c3fbee243ba79ad9643d467c5aec832e39577f91932f9b29e747be64b036",
+      "id": "AGT-001",
+      "source": "agents/orchestration.md"
+    },
+    {
+      "digest": "9c9d8896a3c666365a92fab26bfc4795ef199bb9f33dedb0fd27f6e72f5041f4",
+      "id": "VER-001",
+      "source": "rules/verification.md"
+    },
+    {
+      "digest": "97655f8bd8b7e0f7c74ccf3900ae252b6ef2f384bc061d4f62af150d4e8937dd",
+      "id": "FLW-001",
+      "source": "workflows/development.md"
+    },
+    {
+      "digest": "d5fa7172c5ca77c913737dbf9ed03cc66119cd3c60ecc0d1c41c7e636b5c4d93",
+      "id": "AGT-002",
+      "source": "agents/roles.md"
+    },
+    {
+      "digest": "6ef1796aae8331e387f333d581646d64277433bb27f08cd09a62963bd4460404",
+      "id": "AGT-003",
+      "source": "agents/permissions.md"
+    },
+    {
+      "digest": "0bfccc1e3befbdaa6fac2e5de33f9e0d3720e327c67a9fb8e3b25473516065b3",
+      "id": "AGT-004",
+      "source": "agents/delegation.md"
+    },
+    {
+      "digest": "301c2f82c861e5e5f5bd8472257681596cbe9245cb88be4d1f2cf43246ca58a2",
+      "id": "AGT-005",
+      "source": "agents/parallelism.md"
+    },
+    {
+      "digest": "fbc2daf8a34b72d1d7c286579cf98778eafdb02dd1153a3b7a308784a8218eb4",
+      "id": "AGT-006",
+      "source": "agents/failure-handling.md"
+    },
+    {
+      "digest": "6ee102a9e77a08cb43bc13e43d6ac829910acb1274e76da228d1aa0f06bd81b3",
+      "id": "AGT-007",
+      "source": "agents/context-management.md"
+    },
+    {
+      "digest": "fbdea5a2512c3a8e672c91ea25230b42e80057eb851605221734cefa86153258",
+      "id": "DOC-001",
+      "source": "rules/documentation.md"
+    },
+    {
+      "digest": "cc633bc50188291c2a625cf90eb4eae113c30a8618bbd2fc65dfb7fb446aefa7",
+      "id": "EXC-001",
+      "source": "governance/exceptions.md"
+    },
+    {
+      "digest": "0d2ae593ad285db6917b66c03672dc5fd4cf72cee4a34f0f47b5f078f6d54310",
+      "id": "FLW-002",
+      "source": "workflows/issue.md"
+    },
+    {
+      "digest": "3be169e3d8e3b36d5d5246e4e51e1fdb19c411203e6345e0163f027a68243398",
+      "id": "FLW-003",
+      "source": "workflows/branch.md"
+    },
+    {
+      "digest": "d279b881c79b9dc68d1c70bd72564ce64369764235f02c8bfdfa4ec5c64fe81d",
+      "id": "FLW-004",
+      "source": "workflows/commit.md"
+    },
+    {
+      "digest": "8dbc0d198e76bf7cdec0d112fb98b30d9f9e3170af41d704ce51485e215c2504",
+      "id": "FLW-005",
+      "source": "workflows/push.md"
+    },
+    {
+      "digest": "d531b287a98f8bbc9f34c2468ad31856c8189a03a01f26047c525fece086f001",
+      "id": "FLW-006",
+      "source": "workflows/pull-request.md"
+    },
+    {
+      "digest": "0a9a75a6d19275726225cede847d6fcb667d9ee35169de095920d449acc87f03",
+      "id": "FLW-007",
+      "source": "workflows/ci.md"
+    },
+    {
+      "digest": "068e45fd72a979170581bb376a4c71646c157faab6cd8839446891f76e33b2ad",
+      "id": "FLW-008",
+      "source": "workflows/merge.md"
+    },
+    {
+      "digest": "69112a0ac2222ced776373e9d77af506266dbc9d962eee5e3c9ec02320ba6e65",
+      "id": "FLW-009",
+      "source": "workflows/release.md"
+    },
+    {
+      "digest": "3b3f7fc5790dbae1e9c0d7c4e3a70301c2ce84ff07b7b65c8464f836b7c61bae",
+      "id": "FLW-010",
+      "source": "workflows/recovery.md"
+    },
+    {
+      "digest": "d14bc0d5fa3d4f52d54b5dd9051c262570f2cf2858cff6453743c97759fe522b",
+      "id": "GOV-001",
+      "source": "governance/precedence.md"
+    },
+    {
+      "digest": "9736593a6820f6bf62b5e961c333f967aeb409b2d1c10a85a73f52ff2e0f5369",
+      "id": "TST-001",
+      "source": "languages/go/testing.md"
+    },
+    {
+      "digest": "6c33a0820a8ed84f9094b5f091981b5cfcf871cea7a0ac32e2e9cc150bf9cfe7",
+      "id": "LIB-001",
+      "source": "project-types/library/compatibility.md"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "digest": "aaf2c0507c10e20cc338d90478c7380d46b3750037ffe4ff347f87ae63b4b61e",
+    "kind": "snapshot",
+    "revision": null,
+    "version": "0.1.0"
+  },
+  "tool_version": "0.1.0"
+}

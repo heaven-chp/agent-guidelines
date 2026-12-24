@@ -1,0 +1,136 @@
+{
+  "base": "self/expected",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "missing",
+      "input": {
+        "AGENTS.md": "manual"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "begin",
+      "input": {
+        "AGENTS.md": "<!-- agent-guidelines:begin v1 -->"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "end",
+      "input": {
+        "AGENTS.md": "<!-- agent-guidelines:end v1 -->"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "reverse",
+      "input": {
+        "AGENTS.md": "<!-- agent-guidelines:end v1 -->\n<!-- agent-guidelines:begin v1 -->"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "nested",
+      "input": {
+        "AGENTS.md": "<!-- agent-guidelines:begin v1 -->\n<!-- agent-guidelines:begin v1 -->\n<!-- agent-guidelines:end v1 -->\n<!-- agent-guidelines:end v1 -->"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "duplicate",
+      "input": {
+        "AGENTS.md": "<!-- agent-guidelines:begin v1 -->\n<!-- agent-guidelines:end v1 -->\n<!-- agent-guidelines:begin v1 -->\n<!-- agent-guidelines:end v1 -->"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "version",
+      "input": {
+        "AGENTS.md": "<!-- agent-guidelines:begin v2 -->\n<!-- agent-guidelines:end v1 -->"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "fence",
+      "input": {
+        "AGENTS.md": "```\n<!-- agent-guidelines:begin v1 -->\n<!-- agent-guidelines:end v1 -->\n```"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "marker",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "bad-lock",
+      "input": {
+        ".agent-guidelines/lock.json": "{"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "lock",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "no-lock",
+      "input": {
+        "omit_target": ".agent-guidelines/lock.json"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_OWNERSHIP",
+        "reason": "lock",
+        "writes": 0,
+        "preserve": "all"
+      }
+    }
+  ]
+}
