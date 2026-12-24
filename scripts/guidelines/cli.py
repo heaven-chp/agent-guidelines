@@ -56,10 +56,10 @@ def dispatch(args):
         elif args.expect_plan is not None:
             raise Error("E_CONFIG", "invalid_arguments")
     root = directory(args.target)
-    apply.check_state(root)
+    initial = apply.check_state(root)
     if args.command == "validate":
         validate.validate(root)
-        apply.check_state(root)
+        apply.check_state(root, initial)
         return None
 
     src = directory(args.source)
@@ -77,7 +77,7 @@ def dispatch(args):
     if args.mode == "apply":
         return apply.execute(root, args.expect_plan, build, verify)
     candidate = build()
-    apply.check_state(root)
+    apply.check_state(root, initial)
     return candidate
 
 

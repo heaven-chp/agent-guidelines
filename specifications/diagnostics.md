@@ -16,7 +16,7 @@ init은 [설정 후보](profiles.md)를 다룬다. sync는 --dry-run, --check, -
 | E_OWNERSHIP | marker, lock, modified, collision, custom_import, encoding. 수동 영역·소유권 불명 |
 | E_LIMIT | line_count. 생성 후보의 전체 줄 수 초과 |
 | E_BUSY | active_writer. 활성 쓰기 잠금 |
-| E_CHANGED | plan_mismatch. 미리보기 이후 상태 변경 |
+| E_CHANGED | plan_mismatch. 계획이 일치하지 않거나 읽기 전후에 적용 실행 기록의 집합이 달라짐 |
 | E_IO | read, write. 읽기 실패 또는 복원이 완료된 쓰기 실패 |
 | E_RECOVERY | incomplete. 중단 흔적 또는 미복구 변경 |
 

@@ -62,15 +62,18 @@ def _finished(run):
 
 
 def _check_runs(base):
+    runs = set()
     for run in base.iterdir():
         if run.name == "apply.lock":
             continue
         try:
             if _finished(run):
+                runs.add(run.name)
                 continue
         except (Error, OSError, ValueError, KeyError, TypeError, RecursionError):
             pass
         raise Error("E_RECOVERY", "incomplete")
+    return frozenset(runs)
 
 
 @contextmanager
@@ -90,7 +93,7 @@ def _workspace(root, write):
             except FileNotFoundError:
                 if write:
                     raise
-                yield None
+                yield None, frozenset()
                 return
             except (NotADirectoryError, PermissionError):
                 raise Error("E_CONFIG", "invalid_path") from None
@@ -114,8 +117,7 @@ def _workspace(root, write):
                 except BlockingIOError:
                     raise Error("E_BUSY", "active_writer") from None
             base = Path(f"/proc/self/fd/{fd}")
-            _check_runs(base)
-            yield base
+            yield base, _check_runs(base)
         finally:
             if lock is not None:
                 os.close(lock)
@@ -123,9 +125,12 @@ def _workspace(root, write):
         os.close(fd)
 
 
-def check_state(root: Path):
-    with _workspace(root, False):
-        pass
+def check_state(root: Path, expected: frozenset[str] | None = None) -> frozenset[str]:
+    # Even a fully rolled-back writer can expose temporary files to a reader.
+    with _workspace(root, False) as (_, runs):
+        if expected is not None and runs != expected:
+            raise Error("E_CHANGED", "plan_mismatch")
+        return runs
 
 
 def _rank(rel):
@@ -180,17 +185,17 @@ def execute(root: Path, expected: str, build: Callable[[], Plan],
             verify: Callable[[], None]) -> Plan:
     """The first computation allows a no-op to leave no filesystem artifacts."""
     try:
-        check_state(root)
+        initial = check_state(root)
         plan = build()
         if plan.plan_id != expected or plan.root != root:
             raise Error("E_CHANGED", "plan_mismatch")
         order = sorted((c["path"] for c in plan.changes if c["action"] != "remove-pending"),
                        key=_rank)
         if not order:
-            check_state(root)
+            check_state(root, initial)
             return plan
         _excluded(root)
-        with _workspace(root, True) as base:
+        with _workspace(root, True) as (base, _):
             if build() != plan:
                 raise Error("E_CHANGED", "plan_mismatch")
             _excluded(root)

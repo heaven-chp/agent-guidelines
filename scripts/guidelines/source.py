@@ -94,10 +94,13 @@ def load(root: Path, snapshot: bool, profile: str | None = None) -> Source:
         validate_catalog(catalog)
         for rule in catalog["rules"]:
             body = fetch(rule["source"])
-            require(body.startswith("# " + rule["id"] + " "))
-            require(body.split("\n")[0].split(" ", 2)[2].strip())
-            require("\r" not in body and body.endswith("\n") and not body.endswith("\n\n"))
-            require("<!-- agent-guidelines:" not in body)
+            heading, _, rest = body.partition("\n\n")
+            prefix = f"# {rule['id']} "
+            if (not heading.startswith(prefix) or not heading[len(prefix):].strip()
+                    or heading.splitlines() != [heading] or not rest.partition("\n")[0].strip()
+                    or "\r" in body or not body.endswith("\n") or body.endswith("\n\n")
+                    or "<!-- agent-guidelines:" in body):
+                raise Error("E_SOURCE", "invalid_catalog", path=rule["source"])
         for template in catalog["templates"]:
             fetch(template)
         if profile is not None:

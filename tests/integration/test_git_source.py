@@ -97,3 +97,29 @@ class GitSourceTests(GitDeployment):
         self.sync("--apply", "--expect-plan", preview["plan_id"], expected=2,
                   error=("E_CHANGED", "plan_mismatch"))
         self.assertEqual(tree(self.root), before)
+
+    def test_inline_must_preserves_first_paragraph_or_rejects_before_apply(self):
+        self.catalog.write_text(self.catalog.read_text().replace(
+            'mode = "link"\nwhen = "Test"', 'mode = "inline"'))
+        title = "# TST-001 First\n"
+        self.document.write_text(title + "\nNever omit\nthis rule.\n\nDetails.\n")
+        self.commit(self.src, "valid inline rule")
+        previous = self.sync("--dry-run")["plan_id"]
+        before = tree(self.root)
+        for case, body in (
+            ("missing separator", "Never omit this rule.\n\nDetails.\n"),
+            ("four line feeds", "\n\n\nNever omit this rule.\n"),
+            ("whitespace only", "\n \t \n\nNever omit this rule.\n"),
+        ):
+            self.document.write_text(title + body)
+            self.commit(self.src, case)
+            for args in (("--dry-run",), ("--apply", "--expect-plan", previous)):
+                with self.subTest(case=case, command=args[0]):
+                    self.sync(*args, expected=2, error=("E_SOURCE", "invalid_catalog"))
+                    self.assertEqual(tree(self.root), before)
+        self.document.write_text(title + "\nNever omit\nthis rule.\n\nDetails.\n")
+        self.commit(self.src, "restore valid inline rule")
+        self.deploy()
+        instructions = (self.root / "AGENTS.md").read_text()
+        self.assertIn("- Never omit this rule.\n", instructions)
+        self.assertNotIn("Details.", instructions)
