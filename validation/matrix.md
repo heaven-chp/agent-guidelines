@@ -32,3 +32,5 @@
 | common-library/go · 0.1.0 | B1 · 두 CLI | 동일 권한의 실제 구현·테스트·리뷰 | NOT_RUN | [phase9-001](reports/common-library/go/0.1.0/phase9-001.md) |
 | common-library/go · 0.1.0 | C · 실제 Go 저장소 | 별도 승인 대상인 도입과 최종 확인 | NOT_RUN | [phase9-001](reports/common-library/go/0.1.0/phase9-001.md) |
 | common-library/go · 0.1.0 | 실제 작업본 · 모의 Claude CLI | 루트와 하위 3곳에서 실행 도구 인자 전달 | PASS | [phase9-002](reports/common-library/go/0.1.0/phase9-002.md) |
+| 최초 PR 후보 · 0.1.0 | Linux x86_64 · Python 3.11.4 · Git 2.52.0 | 로컬 전체 회귀 99건 | PASS | [phase95-001](reports/local/agent-guidelines/0.1.0/phase95-001.md) |
+| 최초 PR 후보 · 0.1.0 | Linux x86_64 · Python 3.12.16 · Git 2.52.0 | 로컬 전체 회귀 99건 | PASS | [phase95-001](reports/local/agent-guidelines/0.1.0/phase95-001.md) |
