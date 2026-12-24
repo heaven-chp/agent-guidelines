@@ -8,6 +8,18 @@ Linux의 일반 사용자로 저장소 루트에서 실행한다. Python 3.11 �
 - 외부 Git 환경 변수가 없는 셸과 빈 임시 HOME을 사용한다. 도구가 Git 하위 프로세스에서 GIT_*를 제거하므로 시스템 Git 설정도 사전에 확인한다.
 - [고정 예제](fixtures/README.md)는 읽기 전용으로 취급한다. 기존 단위·통합 검사는 .working/phase6, 확장 실험은 .working/phase7 아래의 실행별 디렉토리를 사용한다. 테스트 대상 경로를 실제 프로젝트로 바꾸지 않는다.
 
+## PR과 main 검사
+
+[CI](../.github/workflows/ci.yml)는 PR과 main Push에서 Python 3.11과 3.12를 각각 검사한다. 저장소 루트에서 다음 명령으로 문서와 자체 적용 상태를 먼저 확인할 수 있다.
+
+```sh
+python3 -B -S scripts/check-docs.py
+python3 -B -S scripts/guide.py validate --target . --json
+python3 -B -S scripts/guide.py sync --source . --target . --snapshot --check --json
+```
+
+[문서 검사기](../scripts/check-docs.py)는 Git 인덱스에 등록된 Markdown의 상대 파일 링크를 확인한다. 고정 예제 내부의 링크는 예제별 테스트에서 다룬다. 외부 URL과 문서 안의 제목 연결은 별도로 확인한다. 자체 동기화 검사는 현재 작업본을 사용하며, 고정 Git 원본의 독립 적용은 별도 검증한다.
+
 ## 실행
 
 ```sh

@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Isolate test environment
+        run: |
+          test -z "$(git ls-files -- .working)"
+          git check-ignore -q .working/phase7/probe
+          home=$(mktemp -d "$RUNNER_TEMP/home.XXXXXXXX")
+          echo "HOME=$home" >> "$GITHUB_ENV"
+      - name: Check relative documentation links
+        run: python -B -S scripts/check-docs.py
+      - name: Validate installed guidelines
+        run: python -B -S scripts/guide.py validate --target . --json
+      - name: Compare with local sources
+        run: python -B -S scripts/guide.py sync --source . --target . --snapshot --check --json
+      - name: Run regression tests
+        run: |
+          python -B -S - <<'PY'
+          import unittest
+          from pathlib import Path
+
+          def modules(suite):
+              for item in suite:
+                  if isinstance(item, unittest.TestSuite):
+                      yield from modules(item)
+                  else:
+                      yield type(item).__module__
+
+          suite = unittest.defaultTestLoader.discover("tests")
+          found = set(modules(suite))
+          expected = {".".join(path.relative_to("tests").with_suffix("").parts)
+                      for path in Path("tests").rglob("test_*.py")}
+          required = {"unit", "integration", "failure", "concurrency"}
+          absent = required - {module.partition(".")[0] for module in found}
+          if absent or expected - found:
+              raise SystemExit(f"Missing suites {sorted(absent)}, modules {sorted(expected - found)}")
+
+          count = suite.countTestCases()
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(f"Collected {count}, ran {result.testsRun}, skipped {len(result.skipped)}, "
+                f"failures {len(result.failures)}, errors {len(result.errors)}")
+          if not count or result.testsRun != count or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
