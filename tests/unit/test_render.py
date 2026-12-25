@@ -47,6 +47,63 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(links.rewrite(text, "d/file.md", found.append), text)
         self.assertEqual(found, ["d/c"])
 
+    def test_network_links_preserved_without_visiting(self):
+        text = "[web](//example.com/path) [query](//example.com/p?q=a%20b#c) [file](a)"
+        for strict in (True, False):
+            with self.subTest(strict=strict):
+                found = []
+                self.assertEqual(links.rewrite(text, "d/file.md", found.append, strict=strict), text)
+                self.assertEqual(found, ["d/a"])
+
+    def test_multiline_code_preserved_between_rewritten_links(self):
+        for span in ("`start\n[fake](missing.md)\nend`",
+                     "``start\nshort ` [fake](one) long ``` [fake](two)\nend``"):
+            with self.subTest(span=span):
+                text = f"[before](a) {span} [after](../b#part)\n"
+                expected = f"[before](new/d/a) {span} [after](new/b#part)\n"
+                self.assertEqual(links.rewrite(text, "d/file.md", lambda p: "new/" + p), expected)
+
+    def test_unclosed_ticks_do_not_hide_real_links_across_fence(self):
+        text = "unclosed ` [first](a)\n~~~\n[fake](b)\n~~~\n[last](c) `"
+        found = []
+        self.assertEqual(links.rewrite(text, "d/file.md", found.append), text)
+        self.assertEqual(found, ["d/a", "d/c"])
+
+    def test_ticks_cannot_hide_links_in_other_blocks(self):
+        for text in ("- one `\n- [real](a) `", "# Title `\n[real](a) `",
+                     "one `\n\n[real](a) `", "one `\n***\n[real](a) `",
+                     "one `\n> [real](a) `", r"\` [real](a) `"):
+            with self.subTest(text=text):
+                found = []
+                self.assertEqual(links.rewrite(text, "d/file.md", found.append), text)
+                self.assertEqual(found, ["d/a"])
+
+    def test_code_in_continuations_and_literal_backslashes(self):
+        for text in ("- one `\n  [fake](a) `", "> one `\n> [fake](a) `",
+                     r"\\` [fake](a) `", r"` [fake](a) \`"):
+            with self.subTest(text=text):
+                self.assertEqual(links.rewrite(text, "d/file.md", self.fail), text)
+
+    def test_fence_indented_under_ordered_list(self):
+        text = ("100. example\n     ~~~md\n     [fake](a)\n     ~~~\n"
+                "     [real](b)\n")
+        found = []
+        self.assertEqual(links.rewrite(text, "d/file.md", found.append), text)
+        self.assertEqual(found, ["d/b"])
+
+    def test_indented_literal_does_not_open_a_fence(self):
+        text = "    ~~~\n\n[real](missing.md)\n"
+        found = []
+        self.assertEqual(links.rewrite(text, "d/file.md", found.append), text)
+        self.assertEqual(found, ["d/missing.md"])
+
+    def test_local_paths_still_confined(self):
+        for path in ("/absolute.md", "///absolute.md", "../../outside.md"):
+            with self.subTest(path=path):
+                with self.assertRaises(Error) as error:
+                    links.rewrite(f"[bad]({path})", "d/file.md", self.fail)
+                self.assertEqual(error.exception.reason, "missing_reference")
+
     def test_markers(self):
         for value in (render.END, render.BEGIN, render.BEGIN + "\n" + render.END + "\n" + render.END,
                       "~~~\n" + render.BEGIN + "\n" + render.END + "\n~~~"):

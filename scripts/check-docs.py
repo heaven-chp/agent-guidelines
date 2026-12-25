@@ -5,6 +5,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from guidelines import links
+
 
 def main():
     root = Path(__file__).resolve().parents[1]
@@ -21,16 +23,10 @@ def main():
             print(f"{name}: invalid Markdown source")
             missing += 1
             continue
-        fence = None
-        for number, line in enumerate(document.read_text(encoding="utf-8").splitlines(), 1):
-            if fence:
-                if line.strip().startswith(fence):
-                    fence = None
-                continue
-            if line.lstrip().startswith(("```", "~~~")):
-                fence = line.lstrip()[:3]
-                continue
-            for target in re.findall(r"\]\(([^\s)]+)\)", re.sub(r"`[^`]*`", "", line)):
+        text = document.read_text(encoding="utf-8")
+        for number, (_, parts) in enumerate(links.link_lines(text), 1):
+            prose = " ".join(part for part, code in parts if not code)
+            for target in re.findall(r"\]\(([^\s)]+)\)", prose):
                 url = urlsplit(target)
                 if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
                     continue
