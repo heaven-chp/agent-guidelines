@@ -52,7 +52,7 @@
       "scope": "file"
     },
     {
-      "digest": "2da2b439ab8a4cea8ba43d61a3a208da582c5bc2290ca8441103ab372dcb4612",
+      "digest": "f3d74972438536bf93f7b5d79024577c67123d6f12db6fcbeb10ba6b99d6a749",
       "path": ".agent-guidelines/rules/FLW-001.md",
       "scope": "file"
     },
@@ -67,7 +67,7 @@
       "scope": "file"
     },
     {
-      "digest": "2541f2f2c07b0fb086ddaafaf36c59acc2ebf1b2029f5a978d6e2bab7af0e95b",
+      "digest": "f37191f9667c3acb33b5fa2807bb103f3d45e5cec4fe663bdb9dfc1a4dc87ff8",
       "path": ".agent-guidelines/rules/FLW-004.md",
       "scope": "file"
     },
@@ -77,7 +77,7 @@
       "scope": "file"
     },
     {
-      "digest": "295f92d356409e95a861ebce831650bfcc9910ef42361807d90398242c2d87ec",
+      "digest": "5b49af1eadd6375c110d9dd3335c2d9e18834761682518696049d05f02acee07",
       "path": ".agent-guidelines/rules/FLW-006.md",
       "scope": "file"
     },
@@ -102,7 +102,7 @@
       "scope": "file"
     },
     {
-      "digest": "dd0cd4efc4662578293f8c6c6eb1ffbea2092c7d2dbc8e9710265e21844c4c52",
+      "digest": "0a557435d9d63cc1974417829df1a8b7c0446acc5c782b3887935a640860d776",
       "path": ".agent-guidelines/rules/GEN-001.md",
       "scope": "file"
     },
@@ -117,7 +117,7 @@
       "scope": "file"
     },
     {
-      "digest": "db3382e56ed82154b1a1ed1eb700bd85f0f6c18ff93a9dc6c8b91a14ea258a6f",
+      "digest": "75e550a34f1685b06c8b2aee3997dd03a6ac7d2d0812e627cee86f736aca1746",
       "path": ".agent-guidelines/rules/TST-001.md",
       "scope": "file"
     },
@@ -179,7 +179,7 @@
       "source": "governance/approval-policy.md"
     },
     {
-      "digest": "b2e867810e4b30e29094de0a8a03d86dae483b1a74e51e732164fabcc6a27c43",
+      "digest": "816121a7d975ed5c6009285ee7abe2c3b23b0582044dfabf2f2d7e6a086db284",
       "id": "GEN-001",
       "source": "rules/general.md"
     },
@@ -194,7 +194,7 @@
       "source": "rules/verification.md"
     },
     {
-      "digest": "97655f8bd8b7e0f7c74ccf3900ae252b6ef2f384bc061d4f62af150d4e8937dd",
+      "digest": "1c7a2ebb95c95cc5d40e80753b8611a35d4851abccb60acefe53b0d046a2f490",
       "id": "FLW-001",
       "source": "workflows/development.md"
     },
@@ -249,7 +249,7 @@
       "source": "workflows/branch.md"
     },
     {
-      "digest": "d279b881c79b9dc68d1c70bd72564ce64369764235f02c8bfdfa4ec5c64fe81d",
+      "digest": "7e1cd3289ee58ba1d1c76d5eef646847376525a4c0177099c2904a6ad52743a8",
       "id": "FLW-004",
       "source": "workflows/commit.md"
     },
@@ -259,7 +259,7 @@
       "source": "workflows/push.md"
     },
     {
-      "digest": "8ad23185ffc277166879ad09b3b630adddaa0cb825f41f101d1047727af16191",
+      "digest": "0542a85ae216508048c4cf5a2968380d41c8ec20c45a85bd707f23da86c7eb4c",
       "id": "FLW-006",
       "source": "workflows/pull-request.md"
     },
@@ -289,7 +289,7 @@
       "source": "governance/precedence.md"
     },
     {
-      "digest": "9736593a6820f6bf62b5e961c333f967aeb409b2d1c10a85a73f52ff2e0f5369",
+      "digest": "9c55a16d7ff39f65a40223ce74eafb1e8e26443c3041f021c5fe76fde965f481",
       "id": "TST-001",
       "source": "languages/go/testing.md"
     },
@@ -301,7 +301,7 @@
   ],
   "schema_version": 1,
   "source": {
-    "digest": "842aa0360ccfd1f9103c692bfd5fcb0219a52b1380036edad32ad8da25f0008f",
+    "digest": "8d0fe5948a8bca3e6d79b2c23965fded55a400bcd2e382037274252dbad4c71b",
     "kind": "snapshot",
     "revision": null,
     "version": "0.1.0"
