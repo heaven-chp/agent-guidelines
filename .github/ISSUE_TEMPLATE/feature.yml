@@ -43,3 +43,10 @@ body:
     attributes:
       label: 관련 이슈와 제약
       description: 선행 작업, 호환성 위험, 종료 시점을 적어 주세요.
+  - type: input
+    id: milestone
+    attributes:
+      label: 목표 릴리스와 마일스톤
+      description: 대상 버전과 마일스톤 이름·번호를 적어 주세요. 정해지지 않았다면 미지정 사유를 적어 주세요.
+    validations:
+      required: true

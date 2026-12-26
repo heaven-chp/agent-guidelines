@@ -57,12 +57,12 @@
       "scope": "file"
     },
     {
-      "digest": "10c5077e3c6510ee8c94f5e1fdb07f27c9dc91a6b77a8e57f8c23660364915e4",
+      "digest": "52f262ae2a96309b3a221eeaf47a0c50ad564a42e25529ea29d73396d06df6b4",
       "path": ".agent-guidelines/rules/FLW-002.md",
       "scope": "file"
     },
     {
-      "digest": "4393152377c2bb6830ce2d0e2e054946521860b5fcb515e29ef8aa13eb1dc91a",
+      "digest": "53031d2f6a4d0b009a5608c74a19e48196b8212c98fa72e53d395e62cd819c90",
       "path": ".agent-guidelines/rules/FLW-003.md",
       "scope": "file"
     },
@@ -77,7 +77,7 @@
       "scope": "file"
     },
     {
-      "digest": "26c8efe90e32153a0d9e8e949696bfe5b9c750c9ea273414234d5dbfe94b8f9f",
+      "digest": "295f92d356409e95a861ebce831650bfcc9910ef42361807d90398242c2d87ec",
       "path": ".agent-guidelines/rules/FLW-006.md",
       "scope": "file"
     },
@@ -92,7 +92,7 @@
       "scope": "file"
     },
     {
-      "digest": "fd60988fbc87baaea50093fa7b79f6632719efbe3303f9298c8a954db10672f2",
+      "digest": "dd50f0099708d33d6cc01a8f5a84d0f0aec00d8907bf4603a6f914e21b4657ac",
       "path": ".agent-guidelines/rules/FLW-009.md",
       "scope": "file"
     },
@@ -137,12 +137,12 @@
       "scope": "file"
     },
     {
-      "digest": "2dcc2e5b557f915ab17a1d745281680f254a3f78b6e833509aaab55f28a558f2",
+      "digest": "d7d8d34f03e653c4a2d6ac83135ad221769ec45987454f0b262ef1eabacd05a0",
       "path": ".agent-guidelines/templates/workflows/issue.md",
       "scope": "file"
     },
     {
-      "digest": "31cd20097423d17c2251f8bd28127c36fea875c83d6a8bf6110260d04c9d1532",
+      "digest": "cbd25b1e7def718fb60560e2b568ff1b73dcc73f367fdbfa6fdc2ce8fadaa0c0",
       "path": ".agent-guidelines/templates/workflows/pull-request.md",
       "scope": "file"
     },
@@ -229,12 +229,12 @@
       "source": "governance/exceptions.md"
     },
     {
-      "digest": "0d2ae593ad285db6917b66c03672dc5fd4cf72cee4a34f0f47b5f078f6d54310",
+      "digest": "ea77f2da58ae3f3c0631e1aa80d7c10772e612207d26504bd4ab0ea838d311f5",
       "id": "FLW-002",
       "source": "workflows/issue.md"
     },
     {
-      "digest": "3be169e3d8e3b36d5d5246e4e51e1fdb19c411203e6345e0163f027a68243398",
+      "digest": "64e01e4f817ba0550e8efb477bf11a61885e3e1426f3c08fa23f9495dafcb3b2",
       "id": "FLW-003",
       "source": "workflows/branch.md"
     },
@@ -249,7 +249,7 @@
       "source": "workflows/push.md"
     },
     {
-      "digest": "d531b287a98f8bbc9f34c2468ad31856c8189a03a01f26047c525fece086f001",
+      "digest": "8ad23185ffc277166879ad09b3b630adddaa0cb825f41f101d1047727af16191",
       "id": "FLW-006",
       "source": "workflows/pull-request.md"
     },
@@ -264,7 +264,7 @@
       "source": "workflows/merge.md"
     },
     {
-      "digest": "69112a0ac2222ced776373e9d77af506266dbc9d962eee5e3c9ec02320ba6e65",
+      "digest": "c41b2a25394d964d2dfff3ef778ff27053f6cb0e8c290acc7601fad95539509a",
       "id": "FLW-009",
       "source": "workflows/release.md"
     },
@@ -281,7 +281,7 @@
   ],
   "schema_version": 1,
   "source": {
-    "digest": "28fe9505726f1be3e0080fd55a057e2c0a5d812ca96f9ee8c949590b28713268",
+    "digest": "1e10f184ccffeb00e56d07d26dcbc9ba06a00fe5474d33d67ddb98cfb1051f9b",
     "kind": "snapshot",
     "revision": null,
     "version": "0.1.0"
