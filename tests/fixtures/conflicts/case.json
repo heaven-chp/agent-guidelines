@@ -1,0 +1,237 @@
+{
+  "base": "self/input",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "mandatory",
+      "input": {
+        "APR-001": {
+          "conflicts": [
+            "GEN-001"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "mandatory_conflict",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "missing",
+      "input": {
+        "APR-001": {
+          "requires": [
+            "XYZ-999"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "dependency_missing",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "cycle",
+      "input": {
+        "APR-001": {
+          "requires": [
+            "AGT-001"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "dependency_cycle",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "weaken",
+      "input": {
+        "add_rules": [
+          "NEW-001"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "APR-001"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "invalid_override",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "multiple",
+      "input": {
+        "add_rules": [
+          "OLD-001",
+          "NEW-001",
+          "NEW-002"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "OLD-001"
+          ]
+        },
+        "NEW-002": {
+          "overrides": [
+            "OLD-001"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "invalid_override",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "override-cycle",
+      "input": {
+        "add_rules": [
+          "OLD-001",
+          "NEW-001"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "OLD-001"
+          ]
+        },
+        "OLD-001": {
+          "overrides": [
+            "NEW-001"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "invalid_override",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "valid",
+      "input": {
+        "add_rules": [
+          "OLD-001",
+          "NEW-001"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "OLD-001"
+          ]
+        },
+        "review": "valid"
+      },
+      "expected": {
+        "exit_code": 0,
+        "selected": [
+          "NEW-001"
+        ],
+        "excluded": [
+          "OLD-001"
+        ]
+      }
+    },
+    {
+      "id": "expired",
+      "input": {
+        "add_rules": [
+          "OLD-001",
+          "NEW-001"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "OLD-001"
+          ]
+        },
+        "review": "expired"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "invalid_override",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "revoked",
+      "input": {
+        "add_rules": [
+          "OLD-001",
+          "NEW-001"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "OLD-001"
+          ]
+        },
+        "review": "revoked"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "invalid_override",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "unconfirmed",
+      "input": {
+        "add_rules": [
+          "OLD-001",
+          "NEW-001"
+        ],
+        "NEW-001": {
+          "overrides": [
+            "OLD-001"
+          ]
+        },
+        "review": "unconfirmed"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "invalid_override",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "out-of-scope",
+      "input": {
+        "APR-001": {
+          "requires": [
+            "LIB-001"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_RULE_CONFLICT",
+        "reason": "dependency_scope",
+        "writes": 0,
+        "preserve": "all"
+      }
+    }
+  ]
+}

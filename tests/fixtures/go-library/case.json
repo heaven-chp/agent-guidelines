@@ -1,0 +1,16 @@
+{
+  "check_after": 0,
+  "check_before": 1,
+  "expected": "expected",
+  "input": "input",
+  "lines": 52,
+  "mode": "snapshot",
+  "owned": 34,
+  "preserve": [
+    ".agent-guidelines.toml",
+    "CLAUDE.md",
+    "docs/"
+  ],
+  "repeat_writes": 0,
+  "shared_details": null
+}

@@ -1,0 +1,221 @@
+schema_version = 1
+version = "0.1.0"
+templates = [
+  "templates/agents/assignment.md",
+  "templates/agents/handoff.md",
+  "templates/agents/result.md",
+  "templates/workflows/commit.md",
+  "templates/workflows/issue.md",
+  "templates/workflows/pull-request.md",
+  "templates/workflows/recovery.md",
+  "templates/workflows/release.md",
+]
+
+[[rules]]
+id = "APR-001"
+level = "MUST"
+selector = "common"
+order = 10
+mode = "inline"
+source = "governance/approval-policy.md"
+
+[[rules]]
+id = "GEN-001"
+level = "MUST"
+selector = "common"
+order = 20
+mode = "inline"
+source = "rules/general.md"
+
+[[rules]]
+id = "AGT-001"
+level = "MUST"
+selector = "common"
+order = 30
+mode = "link"
+source = "agents/orchestration.md"
+when = "작업을 나눌 때"
+requires = ["APR-001"]
+
+[[rules]]
+id = "VER-001"
+level = "MUST"
+selector = "common"
+order = 40
+mode = "link"
+source = "rules/verification.md"
+when = "결과를 판정할 때"
+
+[[rules]]
+id = "FLW-001"
+level = "MUST"
+selector = "common"
+order = 50
+mode = "link"
+source = "workflows/development.md"
+when = "개발 단계를 선택할 때"
+requires = ["AGT-001", "GEN-001", "VER-001"]
+
+[[rules]]
+id = "AGT-002"
+level = "MUST"
+selector = "common"
+order = 60
+mode = "reference"
+source = "agents/roles.md"
+
+[[rules]]
+id = "AGT-003"
+level = "MUST"
+selector = "common"
+order = 70
+mode = "reference"
+source = "agents/permissions.md"
+
+[[rules]]
+id = "AGT-004"
+level = "MUST"
+selector = "common"
+order = 80
+mode = "reference"
+source = "agents/delegation.md"
+
+[[rules]]
+id = "AGT-005"
+level = "MUST"
+selector = "common"
+order = 90
+mode = "reference"
+source = "agents/parallelism.md"
+
+[[rules]]
+id = "AGT-006"
+level = "MUST"
+selector = "common"
+order = 100
+mode = "reference"
+source = "agents/failure-handling.md"
+
+[[rules]]
+id = "AGT-007"
+level = "MUST"
+selector = "common"
+order = 110
+mode = "reference"
+source = "agents/context-management.md"
+
+[[rules]]
+id = "DOC-001"
+level = "MUST"
+selector = "common"
+order = 120
+mode = "reference"
+source = "rules/documentation.md"
+
+[[rules]]
+id = "EXC-001"
+level = "MUST"
+selector = "common"
+order = 130
+mode = "reference"
+source = "governance/exceptions.md"
+
+[[rules]]
+id = "FLW-002"
+level = "MUST"
+selector = "common"
+order = 140
+mode = "reference"
+source = "workflows/issue.md"
+
+[[rules]]
+id = "FLW-003"
+level = "MUST"
+selector = "common"
+order = 150
+mode = "reference"
+source = "workflows/branch.md"
+
+[[rules]]
+id = "FLW-004"
+level = "MUST"
+selector = "common"
+order = 160
+mode = "reference"
+source = "workflows/commit.md"
+
+[[rules]]
+id = "FLW-005"
+level = "MUST"
+selector = "common"
+order = 170
+mode = "reference"
+source = "workflows/push.md"
+
+[[rules]]
+id = "FLW-006"
+level = "MUST"
+selector = "common"
+order = 180
+mode = "reference"
+source = "workflows/pull-request.md"
+
+[[rules]]
+id = "FLW-007"
+level = "MUST"
+selector = "common"
+order = 190
+mode = "reference"
+source = "workflows/ci.md"
+
+[[rules]]
+id = "FLW-008"
+level = "MUST"
+selector = "common"
+order = 200
+mode = "reference"
+source = "workflows/merge.md"
+
+[[rules]]
+id = "FLW-009"
+level = "MUST"
+selector = "common"
+order = 210
+mode = "reference"
+source = "workflows/release.md"
+
+[[rules]]
+id = "FLW-010"
+level = "MUST"
+selector = "common"
+order = 220
+mode = "reference"
+source = "workflows/recovery.md"
+
+[[rules]]
+id = "GOV-001"
+level = "MUST"
+selector = "common"
+order = 230
+mode = "reference"
+source = "governance/precedence.md"
+
+[[rules]]
+id = "TST-001"
+level = "MUST"
+selector = "language:go"
+order = 240
+mode = "link"
+source = "languages/go/testing.md"
+when = "Go 코드를 변경할 때"
+requires = ["VER-001"]
+
+[[rules]]
+id = "LIB-001"
+level = "MUST"
+selector = "type:library"
+order = 250
+mode = "link"
+source = "project-types/library/compatibility.md"
+when = "라이브러리 계약을 변경할 때"
+requires = ["FLW-009"]

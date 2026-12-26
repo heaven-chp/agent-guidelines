@@ -1,0 +1,50 @@
+{
+  "base": "self/expected",
+  "command": "sync --dry-run",
+  "variants": [
+    {
+      "id": "revision",
+      "input": {
+        "prior_git": "1111111111111111111111111111111111111111",
+        "source_git": "2222222222222222222222222222222222222222"
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_SOURCE",
+        "reason": "revision_mismatch",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "version",
+      "input": {
+        "set": {
+          "guidelines_version": "0.1.1"
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_SOURCE",
+        "reason": "version_mismatch",
+        "writes": 0,
+        "preserve": "all"
+      }
+    },
+    {
+      "id": "schema",
+      "input": {
+        "set": {
+          "schema_version": 2
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "code": "E_CONFIG",
+        "reason": "unsupported_schema",
+        "writes": 0,
+        "preserve": "all"
+      }
+    }
+  ]
+}
