@@ -10,7 +10,7 @@ from .models import Error
 
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
 PROFILES = {"self": ("guidelines", "agent-guidelines"),
-            "go-library": ("library", "common-library/go")}
+            "go-library": ("library", "example/go-library")}
 KEYS = ("schema_version", "guidelines_version", "languages", "frameworks",
         "agents", "working_directory", "project_instructions")
 

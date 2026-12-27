@@ -7,7 +7,7 @@ working_directory = ".working"
 project_instructions = ["docs/README.md"]
 
 [project]
-name = "common-library/go"
+name = "example/go-library"
 type = "library"
 
 [validation]

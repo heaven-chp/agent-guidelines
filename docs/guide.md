@@ -77,7 +77,7 @@ validate는 실행 도구와 대상 파일만 있으면 됩니다. 현재 설정
 
 ## Claude Code 시작 위치
 
-Claude Code 2.1.353과 [2.1.358의 Go 시범 검증](../validation/reports/common-library/go/0.1.0/phase9-001.md)에서 관찰한 비대화형 세션에서 하위 디렉토리로 바로 들어가면 루트 CLAUDE.md를 찾고도 `@AGENTS.md`의 본문이 첫 요청에서 빠질 수 있습니다. 기본 방법은 저장소 루트에서 시작해 요청에 대상의 상대 경로를 지정하는 것입니다.
+[Claude Code 2.1.353 자체 검증](../validation/reports/local/agent-guidelines/0.1.0/phase8-002.md)에 따르면 비대화형 세션에서 하위 디렉토리로 바로 들어가면 루트 CLAUDE.md를 찾고도 `@AGENTS.md`의 본문이 첫 요청에서 빠질 수 있습니다. 기본 방법은 저장소 루트에서 시작해 요청에 대상의 상대 경로를 지정하는 것입니다.
 
 ```sh
 (cd "$(git rev-parse --show-toplevel)" && claude)

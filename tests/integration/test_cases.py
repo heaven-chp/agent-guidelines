@@ -140,6 +140,29 @@ class FixtureTest(unittest.TestCase):
             self.assertEqual(sha(raw), item["digest"], path)
         self.assertEqual(hash_json(sorted(inputs.items())), record["source"]["digest"])
 
+    def test_go_profile_keeps_explicit_project_name(self):
+        with TemporaryDirectory(dir=TEMP) as tmp:
+            root = Path(tmp)
+            inputs = fixture("go-library/input")
+            default = inputs.pop(CONFIG)
+            write(root, inputs)
+            preview = plan.build(root, ROOT, True, "go-library")
+            self.assertEqual(preview.after[CONFIG], default)
+            self.assertEqual(tomllib.loads(default.decode())["project"]["name"], "example/go-library")
+
+            name = "team/custom-library"
+            custom = plan.build(root, ROOT, True, "go-library", name)
+            data = custom.after[CONFIG]
+            self.assertEqual(tomllib.loads(data.decode())["project"]["name"], name)
+            write(root, {CONFIG: data})
+            self.assertEqual(plan.build(root, ROOT, True, "go-library", name).changes, [])
+            with self.assertRaises(Error) as conflict:
+                plan.build(root, ROOT, True, "go-library")
+            self.assertEqual(conflict.exception.reason, "collision")
+            write(root, plan.build(root, ROOT, True).after)
+            validate.validate(root)
+            self.assertEqual((root / CONFIG).read_bytes(), data)
+
     def test_expected_trees(self):
         for name in ("empty-project", "self", "go-library"):
             with self.subTest(name=name), TemporaryDirectory(dir=TEMP) as tmp:
