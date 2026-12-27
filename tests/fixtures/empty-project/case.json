@@ -5,7 +5,7 @@
   "input": "input",
   "lines": 8,
   "mode": "snapshot",
-  "owned": 33,
+  "owned": 34,
   "preserve": [
     ".agent-guidelines.toml"
   ],

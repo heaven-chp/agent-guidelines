@@ -5,7 +5,7 @@
   "input": "input",
   "lines": 12,
   "mode": "snapshot",
-  "owned": 32,
+  "owned": 33,
   "preserve": [
     ".agent-guidelines.toml",
     "CLAUDE.md"

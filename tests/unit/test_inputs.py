@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.guidelines import config, paths, resolve, source
+from scripts.guidelines import config, paths, render, resolve, source
 from scripts.guidelines.models import Error
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,7 +18,7 @@ def cases(group):
 
 class Inputs(unittest.TestCase):
     def test_profiles(self):
-        for profile, n in [("self", 23), ("go-library", 25)]:
+        for profile, n in [("self", 24), ("go-library", 26)]:
             root = FIX / profile / "input"
             src = source.load(ROOT, True, profile)
             data = src.files[f"profiles/{profile}.toml"]
@@ -31,6 +31,9 @@ class Inputs(unittest.TestCase):
             selected = resolve.select(src.catalog, cfg)
             self.assertEqual(len(selected), n)
             self.assertIn("FLW-001", selected[2]["required_by"])
+            docs = render.documents(src, selected, None)
+            self.assertIn(".agent-guidelines/rules/GOV-002.md", docs)
+            self.assertIn(b"](GOV-002.md)", docs[".agent-guidelines/rules/FLW-009.md"])
             src.catalog["rules"].reverse()
             self.assertEqual(selected, resolve.select(src.catalog, cfg))
 
