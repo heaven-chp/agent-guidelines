@@ -201,6 +201,14 @@ mode = "reference"
 source = "governance/precedence.md"
 
 [[rules]]
+id = "GOV-002"
+level = "MUST"
+selector = "common"
+order = 235
+mode = "reference"
+source = "governance/support-policy.md"
+
+[[rules]]
 id = "TST-001"
 level = "MUST"
 selector = "language:go"

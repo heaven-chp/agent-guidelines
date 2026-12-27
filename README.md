@@ -56,7 +56,7 @@ python3 -B scripts/guide.py sync --target tests/fixtures/go-library/input --sour
 | 작업 준비 | [이슈](workflows/issue.md) · [브랜치](workflows/branch.md) | [이슈 본문](templates/workflows/issue.md) |
 | 변경 게시 | [커밋](workflows/commit.md) · [Push](workflows/push.md) | [커밋 메시지](templates/workflows/commit.md) |
 | 변경 통합 | [PR](workflows/pull-request.md) · [CI](workflows/ci.md) · [병합](workflows/merge.md) | [PR 본문](templates/workflows/pull-request.md) |
-| 버전 관리 | [릴리스](workflows/release.md) · [복구](workflows/recovery.md) | [릴리스 안내](templates/workflows/release.md) · [복구 기록](templates/workflows/recovery.md) |
+| 버전 관리 | [지원 정책](governance/support-policy.md) · [릴리스](workflows/release.md) · [복구](workflows/recovery.md) | [릴리스 안내](templates/workflows/release.md) · [복구 기록](templates/workflows/recovery.md) |
 
 ## 설정과 배포 명세
 

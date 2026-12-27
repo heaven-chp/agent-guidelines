@@ -57,12 +57,12 @@
       "scope": "file"
     },
     {
-      "digest": "52f262ae2a96309b3a221eeaf47a0c50ad564a42e25529ea29d73396d06df6b4",
+      "digest": "5ab776e351bb56950e0e16400edd68437a586ebea91bb42d90c12735fc23bc00",
       "path": ".agent-guidelines/rules/FLW-002.md",
       "scope": "file"
     },
     {
-      "digest": "53031d2f6a4d0b009a5608c74a19e48196b8212c98fa72e53d395e62cd819c90",
+      "digest": "f0f5c629b7acc5a00fa4796c0297c9149cbbd3949356f0d348d4995ef0ec1c6b",
       "path": ".agent-guidelines/rules/FLW-003.md",
       "scope": "file"
     },
@@ -77,7 +77,7 @@
       "scope": "file"
     },
     {
-      "digest": "5b49af1eadd6375c110d9dd3335c2d9e18834761682518696049d05f02acee07",
+      "digest": "5a348211a5e4d2852ed0a6ebc67780e390a1bf3870db9a86fc9226656a1d8787",
       "path": ".agent-guidelines/rules/FLW-006.md",
       "scope": "file"
     },
@@ -92,12 +92,12 @@
       "scope": "file"
     },
     {
-      "digest": "dd50f0099708d33d6cc01a8f5a84d0f0aec00d8907bf4603a6f914e21b4657ac",
+      "digest": "a24910648e1aa96133e8490705ef8c03e8082a01629ba8769d3ca19c9a22c8cb",
       "path": ".agent-guidelines/rules/FLW-009.md",
       "scope": "file"
     },
     {
-      "digest": "deb58efdee45c564ae47d9f23b6420300bdd42d5dc76f6b63f1b535de5da994c",
+      "digest": "3d6285f6d0ad6722ea866e5cc7d1f9e19095660fec364d93a7cd01ee274048fa",
       "path": ".agent-guidelines/rules/FLW-010.md",
       "scope": "file"
     },
@@ -109,6 +109,11 @@
     {
       "digest": "3966e095ec33188ad230819675a65b35dc39e98bbccbd0a30e609b499afddd90",
       "path": ".agent-guidelines/rules/GOV-001.md",
+      "scope": "file"
+    },
+    {
+      "digest": "29467d6c3462e421bb297792a095a622e1258746b5889415045ef44365c10fb4",
+      "path": ".agent-guidelines/rules/GOV-002.md",
       "scope": "file"
     },
     {
@@ -152,7 +157,7 @@
       "scope": "file"
     },
     {
-      "digest": "489c49065a96b291cc2b242584d50b0d4614a8dda0ffb01bc598300336d267da",
+      "digest": "43192efad952f79ecb326b8adb4c4219f3150f24fda150c282d954445e25115c",
       "path": ".agent-guidelines/templates/workflows/release.md",
       "scope": "file"
     },
@@ -234,12 +239,12 @@
       "source": "governance/exceptions.md"
     },
     {
-      "digest": "ea77f2da58ae3f3c0631e1aa80d7c10772e612207d26504bd4ab0ea838d311f5",
+      "digest": "f6ff02b6151d27add76ab3e4d0f6730e03dbffa671aeebc5caa6d1cf9d4c3e02",
       "id": "FLW-002",
       "source": "workflows/issue.md"
     },
     {
-      "digest": "64e01e4f817ba0550e8efb477bf11a61885e3e1426f3c08fa23f9495dafcb3b2",
+      "digest": "4feba8629fa0c7e73fcb25eceb5bb734df9e0104365a52e53d27fe2c9e7312a0",
       "id": "FLW-003",
       "source": "workflows/branch.md"
     },
@@ -254,7 +259,7 @@
       "source": "workflows/push.md"
     },
     {
-      "digest": "0542a85ae216508048c4cf5a2968380d41c8ec20c45a85bd707f23da86c7eb4c",
+      "digest": "892a8df73fed472c39279184455e57089cf31d71e4b4d5e566a6dba4c1e25605",
       "id": "FLW-006",
       "source": "workflows/pull-request.md"
     },
@@ -269,12 +274,12 @@
       "source": "workflows/merge.md"
     },
     {
-      "digest": "c41b2a25394d964d2dfff3ef778ff27053f6cb0e8c290acc7601fad95539509a",
+      "digest": "d7eac38afb458c4b2b966bcaaf4cf2ea5adc0a5a63c1ae8fdb74bb9c0bdc1742",
       "id": "FLW-009",
       "source": "workflows/release.md"
     },
     {
-      "digest": "3b3f7fc5790dbae1e9c0d7c4e3a70301c2ce84ff07b7b65c8464f836b7c61bae",
+      "digest": "3fbe180a2920cf07a8670e6e4d91ef8bcc7634cf4fb44c2de054eb2884b62d12",
       "id": "FLW-010",
       "source": "workflows/recovery.md"
     },
@@ -282,11 +287,16 @@
       "digest": "d14bc0d5fa3d4f52d54b5dd9051c262570f2cf2858cff6453743c97759fe522b",
       "id": "GOV-001",
       "source": "governance/precedence.md"
+    },
+    {
+      "digest": "21f6442c01d225aa33abc34bb1dc08ad9f89420a69c06b7d965e475dc599ad7f",
+      "id": "GOV-002",
+      "source": "governance/support-policy.md"
     }
   ],
   "schema_version": 1,
   "source": {
-    "digest": "1c861ca4596e082f9715e593220ac3789885dc1904217539537ae0da2b19d322",
+    "digest": "061c6833c3760664521040b8dcffdaa22aed6164b534fdaf0bbbca9907070bdf",
     "kind": "snapshot",
     "revision": null,
     "version": "0.1.0"
