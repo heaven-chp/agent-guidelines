@@ -2,7 +2,7 @@
   "config_digest": "218b48bb455e3f5af833d411a282450c2c6ebe7a8f7f4ae564afa4e1c766b102",
   "outputs": [
     {
-      "digest": "ee587c532204acd1438da47415f2b87ad63ab3fbfef7d6d3e368f836e82407b5",
+      "digest": "b7caed854522d5ea7883c85aae14b176385f2950b75bad16d407b43511592fcf",
       "path": ".agent-guidelines/rules/AGT-001.md",
       "scope": "file"
     },
@@ -32,12 +32,12 @@
       "scope": "file"
     },
     {
-      "digest": "8c27c123ebef66b37f6fcc94516664015a035e503977a0f06d05db36949e1d61",
+      "digest": "d77e43c95f8edbf53eef05f806c4b1c04a83a1037c461d3c9d49495dceaeff9c",
       "path": ".agent-guidelines/rules/AGT-007.md",
       "scope": "file"
     },
     {
-      "digest": "e687bd3706a3f24f36f6286927b7cc08cf67ff9cba5e71c59352997e66af67f2",
+      "digest": "f05ef4f474e0845e8893b471c4803cbffa5058fb85324b7565433a2eb4c3c22b",
       "path": ".agent-guidelines/rules/APR-001.md",
       "scope": "file"
     },
@@ -52,12 +52,12 @@
       "scope": "file"
     },
     {
-      "digest": "f3d74972438536bf93f7b5d79024577c67123d6f12db6fcbeb10ba6b99d6a749",
+      "digest": "64d870c1cd90d47d2bfab30fa3510d313fe2803364e39034b1c915eb08672ab9",
       "path": ".agent-guidelines/rules/FLW-001.md",
       "scope": "file"
     },
     {
-      "digest": "5ab776e351bb56950e0e16400edd68437a586ebea91bb42d90c12735fc23bc00",
+      "digest": "810c7098439269eba83f017620a6787b33cb1838e68b4c84caaf8f71137fe9b3",
       "path": ".agent-guidelines/rules/FLW-002.md",
       "scope": "file"
     },
@@ -102,7 +102,7 @@
       "scope": "file"
     },
     {
-      "digest": "0a557435d9d63cc1974417829df1a8b7c0446acc5c782b3887935a640860d776",
+      "digest": "9b37acf141bfe7d935f64aba91f4dc20015b4277a08d056a691f1f61ca3c11ac",
       "path": ".agent-guidelines/rules/GEN-001.md",
       "scope": "file"
     },
@@ -132,7 +132,7 @@
       "scope": "file"
     },
     {
-      "digest": "b457dcf0038d40a2bcd81024e0ab635956ff18fca16f08cbb5832c00b72ec1e8",
+      "digest": "d657c79bbf31d75a50e7af137a1da4e5c02709b5a7a89d15863447548ab39c40",
       "path": ".agent-guidelines/templates/agents/assignment.md",
       "scope": "file"
     },
@@ -172,24 +172,24 @@
       "scope": "file"
     },
     {
-      "digest": "36cd5c1b1a8f95b93c3c9e5d7604e2b033c666d728934c8efcc0bac947c5e470",
+      "digest": "a8e507a20c74da4316f0821459c37e8471abcd4165f6c2b0b7fd9543c38886e1",
       "path": "AGENTS.md",
       "scope": "block"
     }
   ],
   "rules": [
     {
-      "digest": "f12cfed7014db51bf522e736f8af833571ceb95fb2497ff5181688da9736c496",
+      "digest": "614e929e973719cac0752d17c2c5614f3a6ee1407700d2330fbc0b5e4825e9e5",
       "id": "APR-001",
       "source": "governance/approval-policy.md"
     },
     {
-      "digest": "816121a7d975ed5c6009285ee7abe2c3b23b0582044dfabf2f2d7e6a086db284",
+      "digest": "6792acc6a048d4c19702c5efb5953611c4334aee3605c55dc2b102a3709ab03f",
       "id": "GEN-001",
       "source": "rules/general.md"
     },
     {
-      "digest": "6a87c3fbee243ba79ad9643d467c5aec832e39577f91932f9b29e747be64b036",
+      "digest": "6cbc4fddce7f0a3f4940625c0a5fa94f9cc899b82616839aabf391427404c4e5",
       "id": "AGT-001",
       "source": "agents/orchestration.md"
     },
@@ -199,7 +199,7 @@
       "source": "rules/verification.md"
     },
     {
-      "digest": "1c7a2ebb95c95cc5d40e80753b8611a35d4851abccb60acefe53b0d046a2f490",
+      "digest": "116b32170ebfcc4f91875c652b02c76ca8b3e6eccf870cef4687f9a68263f28c",
       "id": "FLW-001",
       "source": "workflows/development.md"
     },
@@ -229,7 +229,7 @@
       "source": "agents/failure-handling.md"
     },
     {
-      "digest": "6ee102a9e77a08cb43bc13e43d6ac829910acb1274e76da228d1aa0f06bd81b3",
+      "digest": "2e712c21f573d983b4ce2675d307bf220aefde944b3b530cee13cf59dd366ee5",
       "id": "AGT-007",
       "source": "agents/context-management.md"
     },
@@ -244,7 +244,7 @@
       "source": "governance/exceptions.md"
     },
     {
-      "digest": "f6ff02b6151d27add76ab3e4d0f6730e03dbffa671aeebc5caa6d1cf9d4c3e02",
+      "digest": "87eecc27dba3d6e069a63928d860e401c9e0867e47bda8111f80ca56e3ecf7f5",
       "id": "FLW-002",
       "source": "workflows/issue.md"
     },
@@ -311,7 +311,7 @@
   ],
   "schema_version": 1,
   "source": {
-    "digest": "296caa8cc69918346b645b4407cec5ef1cb5ef114d0606c2f7c818f60e1008de",
+    "digest": "6be3394cf5c707cbb077ba0df3f828b9b460c2fb5a06336cc318aef9f59d6a6a",
     "kind": "snapshot",
     "revision": null,
     "version": "0.1.0"
