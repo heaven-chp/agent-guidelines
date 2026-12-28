@@ -52,7 +52,7 @@
       "scope": "file"
     },
     {
-      "digest": "64d870c1cd90d47d2bfab30fa3510d313fe2803364e39034b1c915eb08672ab9",
+      "digest": "d8b6f511a3ce770b60e22a32f8cefad10dc18295f3cd14c9766b7c79b92d4ea4",
       "path": ".agent-guidelines/rules/FLW-001.md",
       "scope": "file"
     },
@@ -194,7 +194,7 @@
       "source": "rules/verification.md"
     },
     {
-      "digest": "116b32170ebfcc4f91875c652b02c76ca8b3e6eccf870cef4687f9a68263f28c",
+      "digest": "3d3d42c70eae174e685f5e5e20dd9f72dbcde78750a10a18c810a59547c7c360",
       "id": "FLW-001",
       "source": "workflows/development.md"
     },
@@ -296,7 +296,7 @@
   ],
   "schema_version": 1,
   "source": {
-    "digest": "70e01230615d302328e340527af2e8e4e87cfb4e826781f4963cab4f8c822839",
+    "digest": "789d770060941d6898982adbfe9a22c0a4302a68a6e18f613adf1bd99f21eab7",
     "kind": "snapshot",
     "revision": null,
     "version": "0.1.0"
