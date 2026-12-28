@@ -1,5 +1,5 @@
 {
-  "config_digest": "218b48bb455e3f5af833d411a282450c2c6ebe7a8f7f4ae564afa4e1c766b102",
+  "config_digest": "c46609e32dd91597781cdb99dcb7d6b4c4e37056d4b5ce6768e49face0be77cc",
   "outputs": [
     {
       "digest": "b7caed854522d5ea7883c85aae14b176385f2950b75bad16d407b43511592fcf",
@@ -311,10 +311,10 @@
   ],
   "schema_version": 1,
   "source": {
-    "digest": "58b7d7a880c5029354c59130676e5213578a672d7958ae2d8ed411b618b7a25d",
+    "digest": "bfaead5c5a9ca49789a45d849b24384002249498709c001c684f1dc19934ce4a",
     "kind": "snapshot",
     "revision": null,
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
-  "tool_version": "0.1.0"
+  "tool_version": "0.2.0"
 }

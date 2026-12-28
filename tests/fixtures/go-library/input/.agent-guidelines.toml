@@ -1,5 +1,5 @@
 schema_version = 1
-guidelines_version = "0.1.0"
+guidelines_version = "0.2.0"
 languages = ["go"]
 frameworks = []
 agents = ["codex", "claude"]

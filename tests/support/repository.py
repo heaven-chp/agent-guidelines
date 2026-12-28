@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -73,9 +74,12 @@ class GitDeployment(Sandbox):
         super().setUp()
         self.src = self.temp / "source"
         self.init_repo(self.src)
+        self.config = self.root / ".agent-guidelines.toml"
+        self.prepare_config()
+        version = tomllib.loads(self.config.read_text())["guidelines_version"]
         self.catalog = self.src / "catalog.toml"
-        self.catalog.write_text("""schema_version = 1
-version = "0.1.0"
+        self.catalog.write_text(f"""schema_version = 1
+version = "{version}"
 templates = ["templates/workflows/example.md"]
 
 [[rules]]
@@ -93,9 +97,10 @@ order = 1
         self.form = self.src / "templates/workflows/example.md"
         self.form.parent.mkdir(parents=True)
         self.form.write_text("# Example\n")
+
+    def prepare_config(self):
         shutil.copytree(PROJECT / "tests/fixtures/go-library/input", self.root,
                         dirs_exist_ok=True)
-        self.config = self.root / ".agent-guidelines.toml"
 
     def cli(self, *args, expected=0, error=None, root=None, script=PROJECT / "scripts/guide.py"):
         target = root or self.root
