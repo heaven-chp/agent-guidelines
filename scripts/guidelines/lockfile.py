@@ -8,7 +8,7 @@ from .config import VERSION
 from .models import Error
 
 LOCK = ".agent-guidelines/lock.json"
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.2.0"
 HASH = re.compile("[a-f0-9]{64}")
 OUTPUT = re.compile(
     r"AGENTS\.md|CLAUDE\.md|\.agent-guidelines/"
